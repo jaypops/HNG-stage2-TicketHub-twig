@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ticket Management{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --background: #ffffff;
+            --foreground: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans">
+    {% if isAuthenticated %}
+    <nav class="bg-blue-600 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold">TicketHub</a>
+            <div class="flex gap-6 items-center">
+                <a href="/dashboard" class="hover:text-blue-100">Dashboard</a>
+                <a href="/tickets" class="hover:text-blue-100">Tickets</a>
+                <a href="/logout" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded">Logout</a>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+    
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
